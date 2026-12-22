@@ -454,7 +454,7 @@
     "<span class='tooltip-title'>Jajko chroni oczy i poprawia widzenie</span>Luteina i zeaksantyna z żółtka to potężne antyoksydanty filtrujące szkodliwe promieniowanie UVA i UVB. Chronią siatkówkę, zapobiegają zwyrodnieniu plamki żółtej (AMD) i zmniejszają ryzyko zaćmy.",
     "<span class='tooltip-title'>Jajko to naturalne źródło lizozymu</span>Lizozym zawarty w białku działa jak naturalny antybiotyk — niszczy ściany komórkowe bakterii. Jest tak skuteczny, że przemysł farmaceutyczny, kosmetyczny i mleczarski pozyskuje go z jajek na skalę przemysłową.",
     "<span class='tooltip-title'>Jajko hamuje stany zapalne dzięki cystatynie</span>Cystatyna z białka blokuje enzymy cysteinowe w zainfekowanych komórkach. Ogranicza rozwój chorób zapalnych: zapalenia stawów, chorób skórnych, paradontozy. Hamuje też tworzenie płytek amyloidowych w mózgu, co wiązane jest z ochroną przed chorobą Alzheimera.",
-    "<span class='tooltip-title'>Jajko chroni zęby przed próchnicą</span>Immunoglobuliny Y z żółtka zwalczają bakterię Streptococcus mutans — głównego sprawcy próchnicy. To unikalne białka odpornościowe rozpoznające i neutralizujące patogeny atakujące szkliwo zębów.",
+    "<span class='tooltip-title'>Jajko chroni zęby przed próchnicą</span>Immunoglobuliny Y z żółtka zwalczają bakterię Streptococcus mutans — głównego sprawcę próchnicy. To unikalne białka odpornościowe rozpoznające i neutralizujące patogeny atakujące szkliwo zębów.",
     "<span class='tooltip-title'>Jajko wzmacnia kości i zęby</span>Witamina D z żółtka warunkuje wchłanianie wapnia — bez niej mineralizacja kości jest niemożliwa. Jajka to jedno z nielicznych naturalnych źródeł witaminy D w diecie, zapobiegają osteoporozie i krzywicy. Zawartość witaminy D jest wyższa u kur z wolnego wybiegu.",
     "<span class='tooltip-title'>Jajko chroni przed anemią</span>Zawierają żelazo w łatwo przyswajalnej formie — niezbędne do produkcji hemoglobiny transportującej tlen do każdej komórki ciała. Miedź i cynk wspierają tworzenie krwinek i sprawne funkcjonowanie układu immunologicznego.",
     "<span class='tooltip-title'>Jajko to kluczowy pokarm w ciąży i dla dzieci</span>Cholina jest niezbędna do prawidłowego rozwoju mózgu płodu i niemowlęcia. Badania pokazują, że dzieci, które dostawały jedno jajko dziennie przez 6 miesięcy, osiągały lepszy wzrost i masę ciała.",
@@ -535,6 +535,83 @@
   <a href="https://wolt.com/en/pol/gdynia/restaurant/beggin" target="_blank" rel="noopener noreferrer" class="banner-hotspot" id="banner-wolt" title="Zamów na Wolt"></a>
   <a href="https://www.pyszne.pl/menu/beggin-fluffy-omelettes-swietojanska" target="_blank" rel="noopener noreferrer" class="banner-hotspot" id="banner-pyszne" title="Zamów na Pyszne.pl"></a>
 </div>
+
+<!-- Wyskakujący baner Xtreme Fitness (JPG) -->
+<style>
+  #xtreme-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #xtreme-modal-box {
+    position: relative;
+    max-width: min(560px, 94vw);
+    max-height: 88vh;
+    background: transparent;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+  }
+  #xtreme-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(80, 6, 19, 0.92);
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  #xtreme-modal-close:hover {
+    background: #7a091d;
+  }
+  #xtreme-modal-img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(560px, 94vw);
+    max-height: 88vh;
+  }
+</style>
+
+<div id="xtreme-modal-overlay" role="dialog" aria-modal="true" aria-label="Promocja Beggin Xtreme Fitness">
+  <div id="xtreme-modal-box">
+    <button id="xtreme-modal-close" type="button" aria-label="Zamknij baner">&times;</button>
+    <img id="xtreme-modal-img" src="xtreme.jpg" alt="Promocja Beggin Xtreme Fitness">
+  </div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.getElementById('xtreme-modal-overlay');
+    const closeBtn = document.getElementById('xtreme-modal-close');
+    function closeModal() {
+      overlay.style.display = 'none';
+    }
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  })();
+</script>
 
 </body>
 </html>
